@@ -75,10 +75,7 @@ vim.pack.add({
   'https://github.com/folke/tokyonight.nvim',
   'https://github.com/nvim-lualine/lualine.nvim',
   'https://github.com/nvim-treesitter/nvim-treesitter',
-  {
-    src = 'https://github.com/ownia/aerial.nvim',
-    version = 'dev',
-  },
+  'https://github.com/stevearc/aerial.nvim',
   'https://github.com/ibhagwan/fzf-lua',
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/rachartier/tiny-inline-diagnostic.nvim',
