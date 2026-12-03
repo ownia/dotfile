@@ -295,20 +295,19 @@ vim.keymap.set('n', '<leader>gb', function()
   local bufnr = vim.api.nvim_get_current_buf()
   local bcache = cache[bufnr]
   if not bcache then return end
+  local lnum = vim.api.nvim_win_get_cursor(0)[1]
   require('gitsigns.async').run(function()
     if not bcache:schedule() then return end
-    local lnum = vim.api.nvim_win_get_cursor(0)[1]
     local info = bcache:get_blame(lnum, {})
-    if not info then return end
+    if not info or not bcache:schedule() or vim.api.nvim_get_current_buf() ~= bufnr then return end
     local result = require('gitsigns.util').convert_blame_info(info)
     if not result.sha or tonumber('0x' .. result.sha) == 0 then
       vim.notify('Line is not committed yet', vim.log.levels.WARN)
       return
     end
-    require('gitsigns.async').schedule()
-    require('gitsigns').show_commit(result.sha, 'tabnew')
-  end)
-end)
+    require('gitsigns').show(result.sha, { open = 'tabnew' })
+  end):raise_on_error()
+end, { desc = 'Show commit for current line' })
 
 vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(args)
