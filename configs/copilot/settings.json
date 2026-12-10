@@ -2,11 +2,10 @@
   "contextTier": "long_context",
   "effortLevel": "max",
   "hooks": {},
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.2-sol",
   "defaultMode": "plan",
   "autoUpdate": true,
   "stream": true,
-
   "footer": {
     "showModelEffort": true,
     "showDirectory": true,
@@ -15,5 +14,9 @@
     "showQuota": true,
     "showAgent": true,
     "showCodeChanges": true
-  }
+  },
+  "allowedUrls": [
+    "https://raw.githubusercontent.com",
+    "https://api.github.com"
+  ]
 }
