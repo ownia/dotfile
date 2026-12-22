@@ -8,6 +8,9 @@
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
+if [[ $TERM == tmux* || $TERM == screen* ]]; then
+	PS1='\[\e]7;file://\h${PWD}\a\]'"$PS1"
+fi
 export LD_LIBRARY_PATH=/usr/local/lib
 alias lg='lazygit'
 alias ll='ls -alF'

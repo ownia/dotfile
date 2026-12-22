@@ -78,6 +78,10 @@ source $ZSH/oh-my-zsh.sh
 
 # User configuration
 
+if [[ $TERM == tmux* || $TERM == screen* ]]; then
+    PROMPT=$'%{\e]7;file://%m%/\a%}'"$PROMPT"
+fi
+
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment
