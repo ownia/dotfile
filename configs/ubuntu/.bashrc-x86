@@ -144,3 +144,6 @@ export PATH=/home/weiouy01/.opencode/bin:$PATH
 
 # uv cache dir
 export UV_CACHE_DIR=/data_nvme0n1/uv-cache
+
+# rime-cli
+export PATH="$HOME/.rime/bin:$PATH"
